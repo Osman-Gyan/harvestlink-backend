@@ -8,7 +8,7 @@
 |---|---|
 | Backend API (Render) | https://harvestlink-backend-6lbl.onrender.com |
 | Frontend (GitHub Pages) | https://osman-gyan.github.io/harvestlink-frontend/ |
-| Frontend repository | https://github.com/osman-Gyan/harvestlink-frontend |
+| Frontend repository | https://github.com/Osman-Gyan/harvestlink-frontend |
 
 > Render free services sleep after inactivity. The first request can take about 50 seconds.
 
@@ -59,7 +59,7 @@
 Requirements: Node.js 18+, PostgreSQL 14+.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/harvestlink-backend.git
+git clone https://github.com/osman-gyn/harvestlink-backend.git
 cd harvestlink-backend
 npm install
 cp .env.example .env        # then edit .env with your DB password and a JWT secret
@@ -80,16 +80,16 @@ npm start       # API on http://localhost:5001
 
 Tables are also created automatically every time the server starts.
 
-## Deploying to Render
+## Deploying (Render + Neon)
 
-1. Render dashboard → **New → PostgreSQL** (free). Copy its **External Database URL** (use it for seeding) and **Internal Database URL**.
-2. **New → Web Service** → connect this repo. Build command `npm install`, start command `npm start`.
-3. Environment variables: `DATABASE_URL` (Internal URL), `JWT_SECRET`, `FRONTEND_URL` (your GitHub Pages origin, e.g. `https://YOUR-USERNAME.github.io`, no path, no trailing slash), `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Add `DB_SSL=true` if you use the External URL.
-4. Seed once from your computer: set `DATABASE_URL` in your local `.env` to the External URL, add `DB_SSL=true`, run `npm run seed`.
+Database: PostgreSQL hosted on **Neon**. Tables are defined in `src/schema.sql` and demo data comes from `npm run seed`. The API is hosted on **Render**.
+
+1. Create a free PostgreSQL project on Neon and copy its connection string (ends in `?sslmode=require`).
+2. On Render: **New → Web Service** → connect this repo. Build command `npm install`, start command `npm start`, instance type Free.
+3. Environment variables: `DATABASE_URL` (the Neon connection string), `DB_SSL=true`, `JWT_SECRET`, `FRONTEND_URL=https://osman-gyan.github.io` (origin only, no path, no trailing slash).
+4. Seed once from your computer: `DATABASE_URL='<neon string>' DB_SSL=true npm run seed`.
 
 Database: PostgreSQL hosted on Neon. Tables are defined in src/schema.sql and demo data comes from npm run seed.
-
-## AI Accountability & Attribution Log
 
 ## AI Accountability & Attribution Log
 
