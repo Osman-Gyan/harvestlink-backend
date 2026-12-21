@@ -6,9 +6,9 @@
 
 | Part | Link |
 |---|---|
-| Backend API (Render) | https://YOUR-BACKEND-NAME.onrender.com |
+| Backend API (Render) | https://harvestlink-backend-6lbl.onrender.com |
 | Frontend (GitHub Pages) | https://osman-gyan.github.io/harvestlink-frontend/ |
-| Frontend repository | https://github.com/YOUR-USERNAME/harvestlink-frontend |
+| Frontend repository | https://github.com/osman-Gyan/harvestlink-frontend |
 
 > Render free services sleep after inactivity. The first request can take about 50 seconds.
 
@@ -86,6 +86,8 @@ Tables are also created automatically every time the server starts.
 2. **New → Web Service** → connect this repo. Build command `npm install`, start command `npm start`.
 3. Environment variables: `DATABASE_URL` (Internal URL), `JWT_SECRET`, `FRONTEND_URL` (your GitHub Pages origin, e.g. `https://YOUR-USERNAME.github.io`, no path, no trailing slash), `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Add `DB_SSL=true` if you use the External URL.
 4. Seed once from your computer: set `DATABASE_URL` in your local `.env` to the External URL, add `DB_SSL=true`, run `npm run seed`.
+
+Database: PostgreSQL hosted on Neon. Tables are defined in src/schema.sql and demo data comes from npm run seed.
 
 ## AI Accountability & Attribution Log
 
